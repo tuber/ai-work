@@ -1,6 +1,6 @@
 ---
 name: ai-workspace
-description: Initialize or load a repository-local .ai project context workspace. Use when a user asks to run init-aiwork, load-ai-context, create an AI work directory, resume project progress, or identify the current objective, blockers, next action, and verification state. Do not use it to migrate legacy context unless the user explicitly requests migration.
+description: Initialize, load, or validate a repository-local .ai project context workspace. Use when a user asks to run init-aiwork, load-ai-context, validate-aiwork, create an AI work directory, resume project progress, or identify the current objective, blockers, next action, and verification state. Project analysis, context updates, and legacy migration are outside this skill.
 ---
 
 # AI Workspace
@@ -8,14 +8,21 @@ description: Initialize or load a repository-local .ai project context workspace
 Manage a tool-neutral `.ai/` context workspace. Keep this skill project-independent; project facts
 belong only in the target repository's `.ai/` directory.
 
+This skill requires Python 3.9+ and local filesystem access. Initialization writes only a new
+project-local `.ai/` directory; loading and validation are read-only.
+
+Resolve `<skill-root>` to the directory containing this `SKILL.md`. Run bundled scripts by their
+absolute path below; do not assume the current working directory is the skill directory. Use an
+available Python 3 launcher and quote both paths when they may contain spaces.
+
 ## Select the operation
 
 - `init-aiwork` or `init_aiwork`: create an empty `.ai/` workspace.
 - `load-ai-context` or `load_ai_context`: read the workspace and report where work stopped.
 - `validate-aiwork`: check structure and metadata without changing project content.
 
-If the user combines operations, run them in that order. Do not infer migration, project analysis,
-or code changes from initialization or loading alone.
+If the user combines operations, run them in that order. Do not infer project analysis, context
+updates, legacy migration, or code changes from these operations.
 
 ## Resolve the project root
 
@@ -27,19 +34,20 @@ current directory is not in a Git repository, use the current directory.
 Run:
 
 ```text
-python scripts/init_aiwork.py <project-root>
+python "<skill-root>/scripts/init_aiwork.py" "<project-root>"
 ```
 
 The initializer must not overwrite an existing `.ai/`. It creates only the neutral skeleton and
 leaves `workflow_step: initialized`. Do not analyze source code or migrate `.aiWork`, `aiGptWork`,
-or other legacy notes during initialization. Then run `scripts/validate_aiwork.py` and report that
-project understanding has not started.
+or other legacy notes during initialization. Then run
+`python "<skill-root>/scripts/validate_aiwork.py" "<project-root>"` and report that project understanding
+has not started.
 
 ## Load context
 
 Keep this operation read-only.
 
-1. Run `scripts/inspect_ai_context.py <project-root>`.
+1. Run `python "<skill-root>/scripts/inspect_ai_context.py" "<project-root>"`.
 2. Read `.ai/manifest.yaml`, `.ai/current.md`, and `.ai/issues.md` fully.
 3. Read front matter for live records under `requirements/`, `decisions/`, `concepts/`, and
    `drafts/`.
@@ -57,7 +65,7 @@ authorized implementation.
 Run:
 
 ```text
-python scripts/validate_aiwork.py <project-root>
+python "<skill-root>/scripts/validate_aiwork.py" "<project-root>"
 ```
 
 Report validation errors without modifying project files. Read
@@ -66,6 +74,7 @@ format.
 
 ## Invariants
 
+- The user's explicit request takes precedence over this skill's defaults and recommendations.
 - `current.md` is the sole authority for current objective, progress, blockers, next action, and
   verification.
 - `issues.md` is the sole authority for issue identifiers and lifecycle status.

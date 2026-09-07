@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Workspace"
   short_description: "Initialize and resume a shared project context"
-  default_prompt: "Use $ai-workspace to initialize or load this project's .ai context workspace."
+  default_prompt: "Use $ai-workspace to initialize, load, or validate this project's .ai context workspace."
