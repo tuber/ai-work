@@ -1,0 +1,12 @@
+schema_version: 1
+workspace_name: ".ai"
+project_name: "{{PROJECT_NAME}}"
+project_root: ".."
+created_at: "{{CREATED_AT}}"
+language: "zh-CN"
+knowledge_sources: []
+commands:
+  build: ""
+  test: ""
+  lint: ""
+
