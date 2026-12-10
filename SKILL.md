@@ -1,66 +1,69 @@
 ---
 name: ai-workspace
-description: Initialize, load, or validate a repository-local .ai project context workspace. Use when a user asks to run init-aiwork, load-ai-context, validate-aiwork, create an AI work directory, resume project progress, or identify the current objective, blockers, next action, and verification state. Project analysis, context updates, and legacy migration are outside this skill.
+description: Initialize, maintain, load, or validate a repository-local `.ai/` workspace for AI-assisted software, hardware, or mixed-project delivery. Use for project context, requirements, module planning, verification, release readiness, and project handoff; do not use for unrelated code changes.
 ---
 
 # AI Workspace
 
-Manage a tool-neutral `.ai/` context workspace. Keep this skill project-independent; project facts
-belong only in the target repository's `.ai/` directory.
+Use the project-local `.ai/` directory as the durable context for an AI-assisted delivery.
+It records project-level intent, independently deliverable modules, their interfaces, and evidence
+for each delivery stage. The format is maintained for Codex/OpenAI use; do not add or preserve
+Claude-specific installation, command, or instruction-file conventions.
 
-This skill requires Python 3.9+ and local filesystem access. Initialization writes only a new
-project-local `.ai/` directory; loading and validation are read-only.
+This skill requires Python 3.9+ and local filesystem access. Resolve `<skill-root>` to the
+directory containing this `SKILL.md`; invoke bundled scripts with absolute paths.
 
-Resolve `<skill-root>` to the directory containing this `SKILL.md`. Run bundled scripts by their
-absolute path below; do not assume the current working directory is the skill directory. Use an
-available Python 3 launcher and quote both paths when they may contain spaces.
+## Choose an operation
 
-## Select the operation
+- `init-aiwork`: create an empty, module-aware `.ai/` workspace. It never overwrites an existing
+  `.ai/` directory.
+- `load-ai-context`: restore only the context required for the current task and report where
+  delivery stopped.
+- `validate-aiwork`: check the workspace structure and metadata without changing project content.
+- Context maintenance: capture or refine requirements, record a decision, plan work, record test
+  evidence, assess release readiness, or update the current state. Make only the records required
+  by the requested work.
 
-- `init-aiwork` or `init_aiwork`: create an empty `.ai/` workspace.
-- `load-ai-context` or `load_ai_context`: read the workspace and report where work stopped.
-- `validate-aiwork`: check structure and metadata without changing project content.
+When multiple operations are requested, initialize before documenting project facts; validate after
+using an existing validation operation.
 
-If the user combines operations, run them in that order. Do not infer project analysis, context
-updates, legacy migration, or code changes from these operations.
+## Initialize and organize modules
 
-## Resolve the project root
-
-Use the project path named by the user. Otherwise use the current Git repository root; if the
-current directory is not in a Git repository, use the current directory.
-
-## Initialize
-
-Run:
+Resolve the project path named by the user. Otherwise use the current Git repository root; if the
+current directory is not in a repository, use the current directory.
 
 ```text
 python "<skill-root>/scripts/init_aiwork.py" "<project-root>"
+python "<skill-root>/scripts/validate_aiwork.py" "<project-root>"
 ```
 
-The initializer must not overwrite an existing `.ai/`. It creates only the neutral skeleton and
-leaves `workflow_step: initialized`. Do not analyze source code or migrate `.aiWork`, `aiGptWork`,
-or other legacy notes during initialization. Then run
-`python "<skill-root>/scripts/validate_aiwork.py" "<project-root>"` and report that project understanding
-has not started.
+The initializer creates an empty project workspace. Create a module directory from the structure in
+the schema only when its delivery boundary is known; do not infer modules mechanically from source
+repository folders.
 
-## Load context
+## Work with the delivery lifecycle
 
-Keep this operation read-only.
+Read [the workspace schema](references/workspace-schema.md) when creating records, changing stage,
+or diagnosing validation errors.
 
-1. Run `python "<skill-root>/scripts/inspect_ai_context.py" "<project-root>"`.
-2. Read `.ai/manifest.yaml`, `.ai/current.md`, and `.ai/issues.md` fully.
-3. Read front matter for live records under `requirements/`, `decisions/`, `concepts/`, and
-   `drafts/`.
-4. Load full records selectively in this order: records linked from `current.md`, approved
-   requirements, accepted decisions, stable concepts, then active drafts.
-5. Ignore archived, superseded, outdated, or done records unless a live record links to them or
-   history is necessary to explain the current state.
+`current.md` is the sole authority for the active delivery stage, objective, progress, blockers,
+next action, and verification summary. The standard stages are `intake`, `discovery`, `confirmed`,
+`planned`, `implementing`, `verifying`, `ready_to_release`, `released`, and `operating`.
 
-Report at least: workflow step, current objective, completed progress, work in progress, blockers,
-open issues, next action, and verification state. Stop after the status report unless the user also
-authorized implementation.
+- Keep project-wide goals, cross-module requirements, decisions, releases, and operations at the
+  workspace root.
+- Keep module-specific requirements, designs, plans, and test evidence below its module directory.
+- Put a contract shared by modules in `integrations/`, never inside one side's module directory.
+- Link records with stable IDs. Record an unproven assumption as a draft or issue, not a fact.
+- Advance a delivery stage only when the schema's required evidence exists. Human approval remains
+  necessary for scope commitments, architecture acceptance, production release, procurement, and
+  safety or compliance acceptance.
 
-## Validate
+For a context update, read `manifest.yaml`, `project.md`, `current.md`, `issues.md`, and the
+current module's `module.md`; then read only directly linked active records and interfaces. Do not
+load unrelated modules or archived material by default.
+
+## Validate and report
 
 Run:
 
@@ -68,19 +71,15 @@ Run:
 python "<skill-root>/scripts/validate_aiwork.py" "<project-root>"
 ```
 
-Report validation errors without modifying project files. Read
-[the workspace schema](references/workspace-schema.md) only when diagnosing an error or editing the
-format.
+Report the stage, current objective, completed work, work in progress, blockers, linked evidence,
+and next action. Validation checks structure and lightweight metadata; it does not prove that a
+requirement was implemented or a release is safe.
 
 ## Invariants
 
-- The user's explicit request takes precedence over this skill's defaults and recommendations.
-- `current.md` is the sole authority for current objective, progress, blockers, next action, and
-  verification.
-- `issues.md` is the sole authority for issue identifiers and lifecycle status.
-- Prefer current code and successful verification over saved notes when they conflict.
-- Never silently promote an inference to a stable fact.
-- Never delete historical records; supersede or archive them during an explicitly authorized
-  future update or migration.
-- Keep raw logs and generated build output outside `.ai/`; retain only concise verification
-  evidence.
+- `manifest.yaml` contains stable identity and common commands, never live progress.
+- `current.md` is the authority for live project status; `issues.md` is the authority for issue IDs
+  and lifecycle.
+- `module.md` is the authority for a module's boundary, dependencies, and local status.
+- Code, configuration, and successful verification take precedence over stale notes.
+- Do not delete historical records. Supersede or archive them with links instead.
