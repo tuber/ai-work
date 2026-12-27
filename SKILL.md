@@ -7,7 +7,10 @@ description: Initialize, maintain, load, or validate a repository-local `.ai/` w
 
 Use the project-local `.ai/` directory as the durable context for an AI-assisted delivery: a
 delivery-context ledger where specifications anchor the process and code and verification anchor the
-facts. It records project-level intent, independently deliverable modules, their interfaces, and
+facts. Its place in the spec-driven spectrum is **spec-first**: specifications lead and anchor the
+work, but the records are not compiled into the product (spec-as-source), so code and verification
+remain the authority for what is. It records project-level intent, independently deliverable modules,
+their interfaces, and
 evidence for each delivery stage. The format is maintained for Codex/OpenAI use; do not add or preserve
 Claude-specific installation, command, or instruction-file conventions.
 
@@ -59,6 +62,9 @@ next action, and verification summary. The standard stages are `intake`, `discov
   from it has a defect, and the contract changes only through its record (with a decision when
   trade-offs exist).
 - Link records with stable IDs. Record an unproven assumption as a draft or issue, not a fact.
+- State a requirement's acceptance criteria so they are testable — each names an observable outcome
+  and how to check it (a command, a threshold, or an observable) — otherwise `done` cannot be decided
+  objectively.
 - Advance a delivery stage only when the schema's required evidence exists. Human approval remains
   necessary for scope commitments, architecture acceptance, production release, procurement, and
   safety or compliance acceptance.

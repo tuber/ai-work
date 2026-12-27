@@ -23,6 +23,9 @@ approved `integrations/` record is the authority for its boundary: a module whos
 diverges from it has a defect, and the contract changes only through that record (with a decision
 when trade-offs exist).
 
+This workspace is **spec-first**, not spec-as-source: specifications lead and anchor the work, but the
+records are not compiled into the product, so code and verification remain the authority for what is.
+
 `manifest.yaml` contains stable project identity and common commands. `project.md` defines the
 project boundary. `roadmap.md` defines milestones. `current.md` is the authority for live project
 status; `issues.md` is the authority for issue IDs and lifecycle. `module.md` is the authority for
@@ -74,6 +77,10 @@ superseded_by:
 Keep the relationship lists empty only when no relationship exists. Link records by stable ID, not
 by a bare filename. Evidence is a concise reference to a test result, commit, deployment, report,
 or external system; do not store raw build logs in `.ai/`.
+
+A `requirement` is ready for `approved` only when its acceptance criteria are testable: each names an
+observable outcome and how to check it (a command, a threshold, or an observable). Untestable criteria
+such as "works well" or "improved" mean `done` cannot be decided objectively.
 
 | Directory | `doc_type` | Allowed `status` | Recommended ID |
 |---|---|---|---|
