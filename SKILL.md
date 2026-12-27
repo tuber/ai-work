@@ -5,9 +5,10 @@ description: Initialize, maintain, load, or validate a repository-local `.ai/` w
 
 # AI Workspace
 
-Use the project-local `.ai/` directory as the durable context for an AI-assisted delivery.
-It records project-level intent, independently deliverable modules, their interfaces, and evidence
-for each delivery stage. The format is maintained for Codex/OpenAI use; do not add or preserve
+Use the project-local `.ai/` directory as the durable context for an AI-assisted delivery: a
+delivery-context ledger where specifications anchor the process and code and verification anchor the
+facts. It records project-level intent, independently deliverable modules, their interfaces, and
+evidence for each delivery stage. The format is maintained for Codex/OpenAI use; do not add or preserve
 Claude-specific installation, command, or instruction-file conventions.
 
 This skill requires Python 3.9+ and local filesystem access. Resolve `<skill-root>` to the
@@ -53,7 +54,10 @@ next action, and verification summary. The standard stages are `intake`, `discov
 - Keep project-wide goals, cross-module requirements, decisions, releases, and operations at the
   workspace root.
 - Keep module-specific requirements, designs, plans, and test evidence below its module directory.
-- Put a contract shared by modules in `integrations/`, never inside one side's module directory.
+- Put a contract shared by modules in `integrations/`, never inside one side's module directory. An
+  approved contract is the shared authority for its boundary: a module whose implementation diverges
+  from it has a defect, and the contract changes only through its record (with a decision when
+  trade-offs exist).
 - Link records with stable IDs. Record an unproven assumption as a draft or issue, not a fact.
 - Advance a delivery stage only when the schema's required evidence exists. Human approval remains
   necessary for scope commitments, architecture acceptance, production release, procurement, and
@@ -81,5 +85,8 @@ requirement was implemented or a release is safe.
 - `current.md` is the authority for live project status; `issues.md` is the authority for issue IDs
   and lifecycle.
 - `module.md` is the authority for a module's boundary, dependencies, and local status.
-- Code, configuration, and successful verification take precedence over stale notes.
+- Code, configuration, and successful verification are the authority for description (what is);
+  confirmed requirements, decisions, and integration contracts are the authority for intent (what
+  should be). Resolve a conflict by first deciding which side is stale, then supersede the record or
+  file an issue — neither side always wins.
 - Do not delete historical records. Supersede or archive them with links instead.

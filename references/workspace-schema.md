@@ -18,7 +18,10 @@ Read this reference when creating, updating, validating, or repairing `.ai/` rec
 Project-level directories hold records that affect the project as a whole or more than one module.
 A module holds records that affect only its independently deliverable capability. `integrations/`
 holds an interface, protocol, data contract, or integration agreement shared by modules; it is not
-owned by either implementation module.
+owned by either implementation module. Because a shared contract is not owned by one side, an
+approved `integrations/` record is the authority for its boundary: a module whose implementation
+diverges from it has a defect, and the contract changes only through that record (with a decision
+when trade-offs exist).
 
 `manifest.yaml` contains stable project identity and common commands. `project.md` defines the
 project boundary. `roadmap.md` defines milestones. `current.md` is the authority for live project
