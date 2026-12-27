@@ -62,6 +62,12 @@ next action, and verification summary. The standard stages are `intake`, `discov
 - Advance a delivery stage only when the schema's required evidence exists. Human approval remains
   necessary for scope commitments, architecture acceptance, production release, procurement, and
   safety or compliance acceptance.
+- A record may reach a completed status (`done`, `passed`, `accepted`) only with reproducible
+  evidence — a hash, a command with its result, a commit, or a report — not an unproven claim;
+  completion is not release approval.
+- When closing a stage or milestone, reconcile active records against actual artifacts (builds,
+  tests, runs): supersede records that are stale or replaced, and file issues where implementation
+  diverges from confirmed intent.
 
 For a context update, read `manifest.yaml`, `project.md`, `current.md`, `issues.md`, and the
 current module's `module.md`; then read only directly linked active records and interfaces. Do not

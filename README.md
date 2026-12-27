@@ -76,6 +76,10 @@ intake → discovery → confirmed → planned → implementing → verifying
   共享边界的事实权威（单方实现偏离即缺陷，契约只经该记录变更）。
 - 规格（需求、决策、契约）是过程锚，代码与验证是事实锚：描述性事实以代码与验证为准，
   规范性意图以已确认记录为准；冲突时先区分记录过时（`superseded`）还是实现缺陷（`issues.md`）。
+- 记录进入完成态（需求 `done`、测试 `passed`、决策 `accepted`）前必须挂可复算证据（哈希、
+  命令与退出码、commit、报告），不得只写「已验证」；完成不等于发布批准。
+- 每个阶段收口时用实际产物反向核对全部 `active` 记录：过时或已取代的标 `superseded`，
+  实现偏离规范性意图的登记 `issues.md`。
 - 使用稳定 ID 关联需求、计划、接口、测试、发布和问题，例如
   `REQ-device-001 → INT-telemetry-001 → TST-cloud-004`。
 - 软件、硬件和混合模块遵循同一套流程；硬件模块在 `module.md` 补充 BOM、样机、采购、生产测试、
